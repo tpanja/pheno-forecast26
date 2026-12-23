@@ -22,7 +22,8 @@ Run the steps in this order:
 | 6 | `base_models/lightgbm/paper_visualizations.R` | Builds all paper figures | `base_models/lightgbm/results/paper_figures.pdf` |
 
 ```sh
-cd all_code
+git clone https://github.com/tpanja/pheno-forecast26.git
+cd pheno-forecast26
 Rscript 1_data_organization.R
 Rscript 1b_static_features.R
 Rscript 2_feature_selection.R
