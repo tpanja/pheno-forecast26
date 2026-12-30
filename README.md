@@ -76,14 +76,14 @@ install.packages(c(
 
 ### Features
 
-Both models use the same 26 features. The veg+meteo model adds 6 more (32 in
+Both models use the same 28 features. The veg+meteo model adds 6 more (34 in
 total).
 
 | Group | Features |
 |---|---|
 | Pollen | `acer_lag_1week`, `acer_lag_1month`, `acer_lag_3month` (window means ending at t−7); `acer_lag_7d` (value at t−7, the persistence input); `acer_lag_7d_days_back` (days between t−7 and the sample used for `acer_lag_7d`: 0 if one exists exactly on t−7, 1 if the nearest is t−8, up to 7); `acer_slope_7d` (t−7 minus t−14) |
 | Weather (Daymet) | `tmin`, `tmax`, `prcp`, `srad`, `vp` and `swe`, each as 1-week, 1-month and 3-month means ending at t−7 |
-| Static | `photoperiod`, `elevation_m` |
+| Static | `photoperiod`, `elevation_m`, `lat`, `lon` |
 | Vegetation (veg+meteo only) | `ndvi` and `evi`, each as 1-week, 1-month and 3-month means ending at t−7 (MODIS 16-day composites, gap-filled to daily) |
 
 ### Models
@@ -118,7 +118,7 @@ scale):
 | Trees per seed | 288–1,090 | 268–715 |
 | Seeds averaged | 5 | 5 |
 | Objective | regression (MSE) on log(1 + pollen) | regression (MSE) on log(1 + pollen) |
-| Predictors | 34 (26 shared + 6 NDVI/EVI + lat/lon) | 28 (26 shared + lat/lon) |
+| Predictors | 34 (28 shared + 6 NDVI/EVI) | 28 (shared) |
 | Validation RMSE (log, 2015–2017) | 0.441 | 0.453 |
 
 
